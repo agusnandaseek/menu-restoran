@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Rasa Nusantara - Menu Restoran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="atas">
+    <div class="container">
+        <!-- 1. Header Banner -->
+        <div class="header">
+            <img src="logo.svg" alt="Logo Warung Rasa Nusantara" class="logo">
+            <h1>Warung Rasa Nusantara</h1>
+            <p class="tagline">Cita Rasa Tradisional Indonesia yang Hangat dan Autentik</p>
+            <p class="jam-buka">Buka Setiap Hari &bull; 10.00 - 22.00 WIB</p>
+        </div>
+
+        <!-- 2. Sticky Navbar -->
+        <div class="nav">
+            <a href="#atas">Beranda</a>
+            <a href="#daftar-menu">Daftar Menu</a>
+            <a href="#pesan" class="nav-cta">Pesan Sekarang</a>
+        </div>
+
+        <div class="content">
+            <!-- 3. Section: Daftar Menu + Tab Kategori (CSS Murni) -->
+            <div class="section" id="daftar-menu">
+                <!-- Radio tersembunyi untuk filter Tab Kategori tanpa JS -->
+                <input type="radio" name="kategori" id="tab-semua" class="tab-input" checked>
+                <input type="radio" name="kategori" id="tab-makanan" class="tab-input">
+                <input type="radio" name="kategori" id="tab-minuman" class="tab-input">
+                <input type="radio" name="kategori" id="tab-dessert" class="tab-input">
+
+                <!-- Tombol Tab -->
+                <div class="tabs">
+                    <label for="tab-semua" class="tab-btn">Semua Menu</label>
+                    <label for="tab-makanan" class="tab-btn">Makanan Utama</label>
+                    <label for="tab-minuman" class="tab-btn">Minuman</label>
+                    <label for="tab-dessert" class="tab-btn">Dessert</label>
+                </div>
+
+                <p class="hint">Klik nama menu untuk melihat detail hidangan.</p>
+
+                <!-- Kategori: Menu Makanan Utama -->
+                <div class="menu-panel panel-makanan">
+                    <h2>Menu Makanan Utama</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <a href="#modal-nasgor" class="menu-link">Nasi Goreng Spesial</a>
+                                    <span class="badge badge-best">Best Seller</span>
+                                </td>
+                                <td class="harga">Rp 28.000</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <a href="#modal-ayambakar" class="menu-link">Ayam Bakar Madu</a>
+                                    <span class="badge badge-best">Best Seller</span>
+                                </td>
+                                <td class="harga">Rp 32.000</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <a href="#modal-soto" class="menu-link">Soto Ayam Lamongan</a>
+                                </td>
+                                <td class="harga">Rp 25.000</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>
+                                    <a href="#modal-miegoreng" class="menu-link">Mie Goreng Jawa</a>
+                                    <span class="badge badge-pedas">Pedas</span>
+                                </td>
+                                <td class="harga">Rp 26.000</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>
+                                    <a href="#modal-rendang" class="menu-link">Rendang Daging Sapi</a>
+                                    <span class="badge badge-pedas">Pedas</span>
+                                </td>
+                                <td class="harga">Rp 38.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Kategori: Menu Minuman -->
+                <div class="menu-panel panel-minuman">
+                    <h2>Menu Minuman</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <a href="#modal-esteh" class="menu-link">Es Teh Manis</a>
+                                </td>
+                                <td class="harga">Rp 8.000</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <a href="#modal-esjeruk" class="menu-link">Es Jeruk Segar</a>
+                                </td>
+                                <td class="harga">Rp 12.000</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <a href="#modal-alpukat" class="menu-link">Jus Alpukat</a>
+                                    <span class="badge badge-best">Best Seller</span>
+                                </td>
+                                <td class="harga">Rp 18.000</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>
+                                    <a href="#modal-kopi" class="menu-link">Kopi Tubruk</a>
+                                </td>
+                                <td class="harga">Rp 15.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Kategori: Menu Dessert -->
+                <div class="menu-panel panel-dessert">
+                    <h2>Menu Dessert</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <a href="#modal-escampur" class="menu-link">Es Campur Nusantara</a>
+                                    <span class="badge badge-best">Best Seller</span>
+                                </td>
+                                <td class="harga">Rp 18.000</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <a href="#modal-pisang" class="menu-link">Pisang Goreng Keju</a>
+                                </td>
+                                <td class="harga">Rp 15.000</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <a href="#modal-klepon" class="menu-link">Klepon Tradisional</a>
+                                </td>
+                                <td class="harga">Rp 12.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. Section: Form Pemesanan -->
+            <div class="section form-section" id="pesan">
+                <h2>Form Pemesanan</h2>
+                <p class="hint">Isi data di bawah untuk melakukan pemesanan meja atau pesan antar.</p>
+                <form action="#">
+                    <div class="form-group">
+                        <label for="nama">Nama Pelanggan</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="catatan">Catatan Pesanan</label>
+                        <textarea id="catatan" name="catatan" rows="4" placeholder="Contoh: 1 Nasi Goreng Spesial (tidak pedas), 1 Jus Alpukat, 1 Klepon"></textarea>
+                    </div>
+
+                    <button type="submit">Kirim Pesanan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Warung Rasa Nusantara. Hak Cipta Dilindungi.</p>
+        </div>
+    </div>
+
+    <!-- Popup / Modal Detail Menu (CSS :target - Tanpa JS) -->
+    <div class="modals">
+        <div class="modal" id="modal-nasgor">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Nasi Goreng Spesial</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 28.000 &bull; Makanan Utama</p>
+                <p class="modal-desc">Nasi goreng bumbu rempah dengan ayam suwir, telur mata sapi, kerupuk udang, dan acar segar.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Orang</span>
+                    <span>Estimasi: 10 Menit</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-ayambakar">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Ayam Bakar Madu</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 32.000 &bull; Makanan Utama</p>
+                <p class="modal-desc">Ayam bakar olesan madu dan kecap manis, disajikan dengan lalapan segar dan sambal terasi rumahan.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Orang</span>
+                    <span>Estimasi: 15 Menit</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-soto">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Soto Ayam Lamongan</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 25.000 &bull; Makanan Utama</p>
+                <p class="modal-desc">Kuah kuning gurih hangat dengan suwiran ayam, soun, telur rebus, jeruk nipis, dan taburan koya.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Orang</span>
+                    <span>Estimasi: 8 Menit</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-miegoreng">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Mie Goreng Jawa</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 26.000 &bull; Makanan Utama</p>
+                <p class="modal-desc">Mie kuning dimasak bumbu bawang dan kemiri dengan kol, sawi hijau, bakso, serta potongan cabai rawit.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Orang</span>
+                    <span>Level: Pedas</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-rendang">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Rendang Daging Sapi</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 38.000 &bull; Makanan Utama</p>
+                <p class="modal-desc">Potongan daging sapi empuk dimasak perlahan bersama santan kental dan rempah pilihan khas Minang.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Orang</span>
+                    <span>Level: Pedas Gurih</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-esteh">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Es Teh Manis</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 8.000 &bull; Minuman</p>
+                <p class="modal-desc">Teh melati seduh segar dengan gula pasir asli dan es batu kristal.</p>
+                <div class="modal-meta">
+                    <span>Penyajian: Dingin / Hangat</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-esjeruk">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Es Jeruk Segar</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 12.000 &bull; Minuman</p>
+                <p class="modal-desc">Perasan jeruk manis segar tanpa pengawet, cocok menemani hidangan Nusantara.</p>
+                <div class="modal-meta">
+                    <span>Penyajian: Dingin / Hangat</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-alpukat">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Jus Alpukat</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 18.000 &bull; Minuman</p>
+                <p class="modal-desc">Alpukat mentega matang diblender lembut dan kental, dilengkapi topping susu cokelat.</p>
+                <div class="modal-meta">
+                    <span>Penyajian: Dingin</span>
+                    <span>Favorit Pelanggan</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-kopi">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Kopi Tubruk</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 15.000 &bull; Minuman</p>
+                <p class="modal-desc">Kopi robusta Nusantara giling halus yang diseduh air panas untuk cita rasa kuat dan aromatik.</p>
+                <div class="modal-meta">
+                    <span>Penyajian: Panas</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-escampur">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Es Campur Nusantara</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 18.000 &bull; Dessert</p>
+                <p class="modal-desc">Perpaduan alpukat, kolang-kaling, cincau hitam, kelapa muda, sirup cocopandan, dan susu kental manis.</p>
+                <div class="modal-meta">
+                    <span>Porsi: 1 Mangkuk</span>
+                    <span>Favorit Pelanggan</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-pisang">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Pisang Goreng Keju</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 15.000 &bull; Dessert</p>
+                <p class="modal-desc">Pisang kepok goreng renyah hangat dengan taburan keju parut melimpah dan susu cokelat.</p>
+                <div class="modal-meta">
+                    <span>Isi: 4 Potong</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-klepon">
+            <a href="#tutup" class="modal-backdrop" aria-label="Tutup popup"></a>
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Klepon Tradisional</h3>
+                    <a href="#tutup" class="modal-close" aria-label="Tutup">&times;</a>
+                </div>
+                <p class="modal-price">Rp 12.000 &bull; Dessert</p>
+                <p class="modal-desc">Kue ketan pandan kenyal berisi gula merah lumer dengan balutan kelapa parut segar.</p>
+                <div class="modal-meta">
+                    <span>Isi: 5 Buah</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#pesan" class="modal-order-btn">Pesan Menu Ini</a>
+                    <a href="#tutup" class="modal-cancel-btn">Tutup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,566 @@
+/* Variabel Warna (Light Mode) */
+:root {
+    --bg-body: #f6efe7;
+    --bg-card: #ffffff;
+    --bg-nav: rgba(255, 255, 255, 0.96);
+    --bg-subtle: #fdfaf7;
+    --bg-hover: #fef3e8;
+    --bg-input: #ffffff;
+    --text-main: #2d2926;
+    --text-muted: #66605b;
+    --border: #e5d8ca;
+    --primary: #c05621;
+    --primary-dark: #9c4215;
+    --accent-soft: #fef3e8;
+    --badge-best-bg: #fef3c7;
+    --badge-best-text: #92400e;
+    --badge-pedas-bg: #fee2e2;
+    --badge-pedas-text: #b91c1c;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode Otomatis mengikuti tema perangkat */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-body: #151311;
+        --bg-card: #201d1a;
+        --bg-nav: rgba(32, 29, 26, 0.96);
+        --bg-subtle: #27231f;
+        --bg-hover: #352a21;
+        --bg-input: #191614;
+        --text-main: #f3ede6;
+        --text-muted: #b0a69c;
+        --border: #3a322b;
+        --primary: #e06d34;
+        --primary-dark: #c05621;
+        --accent-soft: #36261c;
+        --badge-best-bg: #4a3714;
+        --badge-best-text: #fde68a;
+        --badge-pedas-bg: #4c1d1d;
+        --badge-pedas-text: #fecaca;
+        --shadow: rgba(0, 0, 0, 0.45);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding: 24px 16px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* 1. Header Banner */
+.header {
+    text-align: center;
+    padding: 36px 24px 28px;
+    background: linear-gradient(135deg, #c05621, #8c3511);
+    color: #ffffff;
+    border-radius: 13px 13px 0 0;
+}
+
+.logo {
+    width: 92px;
+    height: 92px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.tagline {
+    font-size: 14px;
+    opacity: 0.92;
+    margin-bottom: 8px;
+}
+
+.jam-buka {
+    display: inline-block;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* 2. Sticky Navbar */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 7px 14px;
+    border-radius: 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+    background-color: var(--accent-soft);
+    color: var(--primary);
+}
+
+.nav a.nav-cta {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.nav a.nav-cta:hover {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+}
+
+/* Isi Utama */
+.content {
+    padding: 28px 32px;
+}
+
+.section {
+    margin-bottom: 36px;
+    scroll-margin-top: 72px;
+}
+
+.section:last-child {
+    margin-bottom: 0;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* 3. Tab Kategori Menu (CSS :checked - Tanpa JS) */
+.tab-input {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    display: inline-block;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-main);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 0;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+#tab-semua:checked ~ .tabs label[for="tab-semua"],
+#tab-makanan:checked ~ .tabs label[for="tab-makanan"],
+#tab-minuman:checked ~ .tabs label[for="tab-minuman"],
+#tab-dessert:checked ~ .tabs label[for="tab-dessert"] {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+#tab-makanan:checked ~ .menu-panel:not(.panel-makanan),
+#tab-minuman:checked ~ .menu-panel:not(.panel-minuman),
+#tab-dessert:checked ~ .menu-panel:not(.panel-dessert) {
+    display: none;
+}
+
+/* Panel Kategori & Tabel */
+.menu-panel {
+    margin-bottom: 28px;
+}
+
+.menu-panel:last-child {
+    margin-bottom: 0;
+}
+
+.section h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 14px;
+}
+
+th:first-child,
+td:first-child {
+    width: 52px;
+    text-align: center;
+}
+
+.harga {
+    width: 120px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--bg-subtle);
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+.menu-link {
+    color: var(--text-main);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--primary);
+    transition: color 0.2s;
+}
+
+.menu-link:hover {
+    color: var(--primary);
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.badge-best {
+    background-color: var(--badge-best-bg);
+    color: var(--badge-best-text);
+}
+
+.badge-pedas {
+    background-color: var(--badge-pedas-bg);
+    color: var(--badge-pedas-text);
+}
+
+/* 4. Styling Form */
+.form-section {
+    background-color: var(--bg-subtle);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(192, 86, 33, 0.18);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Button + Hover Effect */
+button {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 6px 14px rgba(192, 86, 33, 0.35);
+    transform: translateY(-1px);
+}
+
+/* 5. Footer */
+.footer {
+    text-align: center;
+    padding: 20px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+    border-radius: 0 0 13px 13px;
+}
+
+/* 6. Popup / Modal Detail Menu (CSS :target - Tanpa JS) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.58);
+}
+
+.modal-box {
+    position: relative;
+    z-index: 1;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.modal:target .modal-box {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.modal-header h3 {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.modal-close {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 26px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.modal-close:hover {
+    background-color: var(--accent-soft);
+    color: var(--primary);
+}
+
+.modal-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.modal-desc {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.modal-meta span {
+    font-size: 12px;
+    background-color: var(--accent-soft);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-weight: bold;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-order-btn,
+.modal-cancel-btn {
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-order-btn {
+    flex: 1;
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.modal-order-btn:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 4px 10px rgba(192, 86, 33, 0.35);
+}
+
+.modal-cancel-btn {
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+.modal-cancel-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+/* Responsif untuk layar kecil (HP / Tablet Portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .header {
+        padding: 28px 16px 22px;
+    }
+
+    .logo {
+        width: 76px;
+        height: 76px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .content {
+        padding: 20px 16px;
+    }
+
+    .form-section {
+        padding: 18px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .harga {
+        width: 98px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

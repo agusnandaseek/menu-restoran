@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+    <!-- Lingkaran luar -->
+    <circle cx="60" cy="60" r="56" fill="#c05621" />
+    <!-- Garis lingkaran dalam -->
+    <circle cx="60" cy="60" r="48" fill="none" stroke="#fef3c7" stroke-width="2.5" />
+    <!-- Uap hangat -->
+    <path d="M 44 52 Q 40 44 44 37" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 60 50 Q 56 41 60 32" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 76 52 Q 72 44 76 37" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+    <!-- Mangkuk -->
+    <path d="M 30 62 A 30 26 0 0 0 90 62 Z" fill="#fef3c7" />
+    <rect x="27" y="59" width="66" height="5" rx="2.5" fill="#fde68a" />
+    <rect x="47" y="86" width="26" height="5" rx="2.5" fill="#fde68a" />
+</svg>
